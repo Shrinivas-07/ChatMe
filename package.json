@@ -1,0 +1,20 @@
+{
+  "name": "chatme-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ChatMe - Real-time E2EE chat web app with custom themes, username discovery, and full account history",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev --workspace=@chatme/server",
+    "dev:web": "npm run dev --workspace=@chatme/web",
+    "build": "npm run build --workspace=@chatme/shared && npm run build --workspace=@chatme/server && npm run build --workspace=@chatme/web",
+    "typecheck": "npm run typecheck --workspace=@chatme/shared && npm run typecheck --workspace=@chatme/server && npm run typecheck --workspace=@chatme/web",
+    "test": "npm run test --workspace=@chatme/shared && npm run test --workspace=@chatme/server && npm run test --workspace=@chatme/web"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

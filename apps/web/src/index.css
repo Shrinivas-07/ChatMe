@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --bg-app: #f0f2f5;
+  --bg-panel: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-hover: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --accent-color: #10b981;
+  --font-scale: 1;
+}
+
+[data-theme="dark"] {
+  --bg-app: #0b141a;
+  --bg-panel: #111b21;
+  --bg-elevated: #202c33;
+  --bg-hover: #2a3942;
+  --border-subtle: #222e35;
+  --text-primary: #e9edef;
+  --text-secondary: #8696a0;
+}
+
+[data-theme="amoled"] {
+  --bg-app: #000000;
+  --bg-panel: #070709;
+  --bg-elevated: #121216;
+  --bg-hover: #1b1b22;
+  --border-subtle: #1e1e26;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-size: calc(15px * var(--font-scale));
+}
+
+/* WhatsApp & Telegram style custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+.chat-pattern-doodle {
+  background-image: radial-gradient(rgba(128, 128, 128, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(128, 128, 128, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.chat-pattern-clouds {
+  background-image: radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.25) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.2) 0%, transparent 45%);
+}
+
+@keyframes msgHighlight {
+  0% {
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.65);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.animate-msg-highlight {
+  animation: msgHighlight 1.8s ease-out;
+}
